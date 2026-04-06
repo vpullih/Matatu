@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matatu Fare Calculator</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #64003a, #000000, #8B0000);
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .container {
+        background: rgba(0,0,0,0.8);
+        padding: 20px;
+        border-radius: 10px;
+        width: 350px;
+        margin: auto;
+    }
+
+    select, input, button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 5px;
+        border: none;
+    }
+
+    button {
+        background: #28a745;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #218838;
+    }
+
+    .result {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #FFD700;
+    }
+
+    .stage-manager {
+        margin-top: 20px;
+        border-top: 1px solid #ccc;
+        padding-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>🚐 Matatu Fare Calculator</h2>
+
+<div class="container">
+
+    <label>From Stage:</label>
+    <select id="fromStage"></select>
+
+    <label>To Stage:</label>
+    <select id="toStage"></select>
+
+    <label>Fare per Stage (Ksh):</label>
+    <input type="number" id="fareRate" value="20">
+
+    <button onclick="calculateFare()">Calculate Fare</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="stage-manager">
+        <h3>Manage Stages</h3>
+        <input type="text" id="newStage" placeholder="Enter new stage name">
+        <button onclick="addStage()">Add Stage</button>
+    </div>
+
+</div>
+
+<script>
+    let stages = ["Town", "Stage 1", "Stage 2", "Stage 3", "Stage 4"];
+
+    const fromSelect = document.getElementById("fromStage");
+    const toSelect = document.getElementById("toStage");
+
+    function loadStages() {
+        fromSelect.innerHTML = "";
+        toSelect.innerHTML = "";
+
+        stages.forEach((stage, index) => {
+            let option1 = new Option(stage, index);
+            let option2 = new Option(stage, index);
+
+            fromSelect.add(option1);
+            toSelect.add(option2);
+        });
+    }
+
+    function calculateFare() {
+        let from = parseInt(fromSelect.value);
+        let to = parseInt(toSelect.value);
+        let rate = parseFloat(document.getElementById("fareRate").value);
+
+        if (from === to) {
+            document.getElementById("result").innerText = "Select different stages.";
+            return;
+        }
+
+        let stageDifference = Math.abs(to - from);
+        let totalFare = stageDifference * rate;
+
+        document.getElementById("result").innerText = 
+            "Total Fare: Ksh " + totalFare.toFixed(2);
+    }
+
+    function addStage() {
+        let newStage = document.getElementById("newStage").value.trim();
+        if (newStage !== "") {
+            stages.push(newStage);
+            document.getElementById("newStage").value = "";
+            loadStages();
+        }
+    }
+
+    loadStages();
+</script>
+
+</body>
+</html>

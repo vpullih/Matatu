@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matatu Fare Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Sunrise SACCO Fare Calculator</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Add Stage</h2>
+      <form id="stageForm">
+        <input type="text" id="stageName" placeholder="Stage name" required>
+        <input type="number" id="fareAmount" placeholder="Fare (KES)" required>
+        <button type="submit">Add Stage</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Stages</h2>
+      <ul id="stageList"></ul>
+    </section>
+
+    <section>
+      <h2>Calculate Total Fare</h2>
+      <form id="calcForm">
+        <label for="startStage">From:</label>
+        <select id="startStage"></select>
+
+        <label for="endStage">To:</label>
+        <select id="endStage"></select>
+
+        <button type="submit">Calculate</button>
+      </form>
+      <p id="result"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
